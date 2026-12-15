@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norland Martinez portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an IT support and help desk specialist, with a headshot beside the name. Visitors can type commands into an interactive PowerShell-style terminal, read an Active Directory home lab walkthrough, scan work history on a timeline, download a PDF resume and find contact links. Clean white and sky-blue layout with a dark blue terminal window. Also known as a resume site or job-seeker landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--soft:light-dark(#4a5b70,#a9b8c9);--line:light-dark(#d5e2ee,#22354c);--sky:light-dark(#4fb3e8,#123f63);--skyhi:light-dark(#8fd0f2,#1b5784);--skyink:light-dark(#10223a,#eaf4fc);--pale:light-dark(#eef6fc,#0f2033);--ps:#012456;--org:#ff7a1a;--mono:'Cascadia Code','Cascadia Mono',Consolas,'JetBrains Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,7vw,44px)}
+h1,h2,h3,b{text-wrap:balance}p,li,dd{text-wrap:pretty}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--skyink)}
+.dl{background:var(--org);border-color:var(--org);color:#10223a}.dl:hover{background:#ff8f40;border-color:#ff8f40}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font:600 19px/1 Outfit,sans-serif;text-decoration:none;padding-block:14px}
+.nav .scroll{display:flex;gap:4px;overflow-x:auto}
+.nav .scroll a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--soft);font-weight:500;border-radius:8px}
+.nav .scroll a:hover{color:var(--ink);background:var(--pale)}
+.navdl{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:640px){.nav .scroll{order:3;flex-basis:100%}}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+</style>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top">Norland Martinez</a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#help">How I Help</a><a href="#lab">Home Lab</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn dl navdl" href="Norland_Martinez_Resume.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5 12 15.5 17 10.5M5 20h14"/></svg>Resume</a>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(circle at 78% 28%,var(--skyhi),transparent 58%),var(--sky);color:var(--skyink)}
+.hgrid{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:980px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));font-weight:500;font-size:min(15px,calc((100cqi - 60px) / 19.4));white-space:nowrap}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--org);box-shadow:0 0 0 4px rgba(255,122,26,.25)}
+.who{--ph:clamp(80px,22cqi,124px);display:flex;align-items:center;gap:20px;margin:24px 0 12px}
+.who img{flex:none;width:var(--ph);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid light-dark(#fff,rgba(234,244,252,.85));box-shadow:0 14px 30px -12px rgba(1,36,86,.5)}
+.hero h1{white-space:nowrap;font-size:min(56px,calc((100cqi - var(--ph) - 20px) / 8.4));margin:0}
+.role{white-space:nowrap;font:500 min(22px,calc(100cqi / 22.3))/1.3 Outfit,sans-serif}
+.lede{margin-top:20px;max-width:30ch;font:500 clamp(20px,2vw,23px)/1.4 Outfit,Inter,sans-serif;text-wrap:balance}
+.intro{container-type:inline-size}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.ctas .btn{padding:0 16px;font-size:15px;white-space:nowrap}
+@container (max-width:470px){.ctas .lg{display:none}}
+@container (max-width:360px){.ctas{gap:8px}.ctas .btn{padding:0 12px}}
+.pri{background:var(--skyink);color:light-dark(#fff,#10223a)}
+.pri:hover{opacity:.9}
+.sec{background:transparent;color:var(--skyink)}
+.sec:hover{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.08))}
+.facts{display:grid;margin:30px 0 0}
+.facts div{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:10px 0;border-top:2px solid light-dark(rgba(16,34,58,.35),rgba(234,244,252,.3))}
+@container (max-width:470px){.facts div{grid-template-columns:minmax(0,1fr)}}
+.facts dt{font-weight:600}
+.facts dd{margin:0;font-size:15px}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div class="intro">
+      <p class="status"><i></i>Open to IT Support and Help Desk roles</p>
+      <div class="who">
+        <img src="headshot.jpg" width="132" height="132" alt="Norland Martinez">
+        <h1>Norland Martinez</h1>
+      </div>
+      <p class="role">IT Support Specialist in Fort Lauderdale, Florida</p>
+      <p class="lede">I help teams keep every user working, in English or Spanish, without the jargon, frustration or repeat tickets.</p>
+      <div class="ctas">
+        <a class="btn dl" href="Norland_Martinez_Resume.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5 12 15.5 17 10.5M5 20h14"/></svg><span><span class="lg">Download </span>Resume</span></a>
+        <a class="btn pri" href="mailto:martineznorland@gmail.com">Email Me</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/norland-martinez-41017329b/" target="_blank" rel="noopener"><span>LinkedIn<span class="lg"> Profile</span></span></a>
+      </div>
+      <dl class="facts">
+        <div><dt>CompTIA A+</dt><dd>Certified 2026</dd></div>
+        <div><dt>CompTIA Security+</dt><dd>In progress, expected January 2027</dd></div>
+        <div><dt>Languages</dt><dd>English, Spanish, French (limited)</dd></div>
+      </dl>
+    </div>
+
+    <div>
+      <style>
+      .term{border-radius:12px;overflow:hidden;background:var(--ps);box-shadow:0 30px 60px -18px rgba(1,36,86,.55),0 0 0 1px rgba(1,36,86,.35);color:#eeedf0;font-family:var(--mono)}
+      .tbar{display:flex;align-items:flex-end;justify-content:space-between;background:#00173a;padding:8px 0 0 10px}
+      .tab{display:flex;align-items:center;gap:8px;background:var(--ps);padding:8px 16px 9px 12px;border-radius:8px 8px 0 0;font:500 13px/1 Inter,sans-serif;color:#dbe6f3}
+      .wctl{display:flex;align-self:center;gap:2px;padding-right:6px}
+      .wctl svg{width:40px;height:28px;padding:9px 14px;stroke:#b9c8da}
+      .tbody{height:clamp(320px,50vh,450px);overflow-y:auto;padding:14px 16px 18px;font-size:15px;line-height:1.55;cursor:text;scrollbar-color:#3a5a8c transparent}
+      .o{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
+      .o.echo{margin-bottom:4px}
+      .p{color:#fff}
+      .cmd{color:#f9f1a5}
+      .h{color:#61d6d6;font-weight:600}
+      .dim{color:#9fb3cc}
+      .ok{color:#16c60c}
+      .wip{color:#f9f1a5}
+      .err{color:#ff9a9a}
+      .tbody a{color:#61d6d6}
+      .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 18px;white-space:normal;margin:2px 0 8px}
+      .kv .k{color:#61d6d6}
+      .c{background:none;border:0;padding:3px 0;font:inherit;color:#61d6d6;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;text-align:left}
+      .tline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+      #tin{flex:1 1 140px;background:none;border:0;outline:0;color:#f9f1a5;font:inherit;padding:0;caret-color:#fff}
+      @media(pointer:coarse){#tin{font-size:16px}}
+      .term:focus-within{box-shadow:0 30px 60px -18px rgba(1,36,86,.55),0 0 0 3px var(--org)}
+      .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+      .chips span{font-weight:500;margin-right:4px}
+      .chip{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid light-dark(rgba(16,34,58,.22),rgba(255,255,255,.2));background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));color:var(--skyink);font:14px/1 var(--mono);cursor:pointer}
+      .chip:hover{background:light-dark(#fff,rgba(255,255,255,.16))}
+      </style>
+      <div class="term">
+        <div class="tbar">
+          <span class="tab"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#2a7bd4"/><path d="M4 4.5 8 8l-4 3.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5h3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Windows PowerShell</span>
+          <span class="wctl" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1 5h10" stroke-width="1.2"/></svg><svg viewBox="0 0 12 10"><rect x="1.5" y=".5" width="9" height="9" fill="none" stroke-width="1.2"/></svg><svg viewBox="0 0 12 10"><path d="M1.5 .5l9 9M10.5 .5l-9 9" stroke-width="1.2"/></svg></span>
+        </div>
+        <div class="tbody" id="tbody">
+          <div id="tout" aria-live="polite"></div>
+          <form id="tform" class="tline" autocomplete="off">
+            <label for="tin" class="p">PS C:\Users\norland&gt;</label>
+            <input id="tin" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Type a command, for example help" placeholder="type help">
+          </form>
+        </div>
+      </div>
+      <div class="chips" id="chips">
+        <span>Try a Command</span>
+        <button class="chip" type="button" data-cmd="whoami">whoami</button>
+        <button class="chip" type="button" data-cmd="skills">skills</button>
+        <button class="chip" type="button" data-cmd="experience">experience</button>
+        <button class="chip" type="button" data-cmd="lab">lab</button>
+        <button class="chip" type="button" data-cmd="certs">certs</button>
+        <button class="chip" type="button" data-cmd="hola">hola</button>
+        <button class="chip" type="button" data-cmd="Get-ADUser norland">Get-ADUser norland</button>
+        <button class="chip" type="button" data-cmd="help">help</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 clamp(28px,5vw,72px);margin-top:36px}
+.help article{container-type:inline-size;border-top:2px solid var(--ink);padding:22px 0 34px}
+.help h3{font-size:clamp(19px,calc(100cqi / 16.3),30px);line-height:1.15;margin-bottom:10px}
+.help article p:last-child{color:var(--soft);max-width:62ch}
+.intro2{max-width:60ch;margin-top:14px;font-size:17px;color:var(--soft)}
+</style>
+<section class="band help" id="help">
+  <div class="wrap">
+    <h2>How I Help Users</h2>
+    <p class="intro2">Most of my work has been with people who just need their technology to work so they can get on with their day.</p>
+    <div class="hgrid2">
+      <article>
+        <h3>Login, MFA and Account Access</h3>
+        <p>At Nova Southeastern University I was the office's go-to for Tier 1 IT help, fixing students' login, access and MFA problems on the spot.</p>
+      </article>
+      <article>
+        <h3>Plain-Language Help, in English or Spanish</h3>
+        <p>I support users in both languages, and I guided older adult learners through Canvas, Microsoft 365 and Zoom until they could join their classes on their own.</p>
+      </article>
+      <article>
+        <h3>Guides That End Repeat Questions</h3>
+        <p>I wrote SOPs and tutorials for password resets, the parking portal and Outlook that took onboarding from days of back-and-forth to self-service.</p>
+      </article>
+      <article>
+        <h3>Hardware, Hands On</h3>
+        <p>PC builds and upgrades (CPU, RAM, GPU, SSD, PSU), BIOS/UEFI setup, OS and driver installs, plus the POS and AV hardware that keeps stores and live shows running.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.lab{background:var(--ps);color:#eef4fb}
+.labhead{display:grid;gap:14px;max-width:62ch}
+.labhead p{font-size:17px;color:#c4d4e6}
+.labgrid{display:grid;gap:clamp(32px,5vw,64px);margin-top:44px;align-items:start}
+@media(min-width:960px){.labgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.diag{position:relative;margin:0;border:2px dashed rgba(143,208,242,.45);border-radius:16px;padding:40px clamp(12px,3vw,28px) 28px}
+.diag figcaption{position:absolute;top:-13px;left:18px;background:var(--ps);padding:0 10px;font-weight:600;color:#8fd0f2}
+.node{text-align:center;display:grid;justify-items:center;gap:2px}
+.node b{font:600 17px/1.2 Outfit,sans-serif;margin-top:8px}
+.node span{font-size:14px;color:#b9cde3}
+.link{position:relative;height:76px;margin:10px 0 8px}
+.link svg{position:absolute;inset:0;width:100%;height:100%}
+.link em{position:absolute;left:50%;top:52%;transform:translateX(-50%);font-style:normal;font-size:14px;color:#8fd0f2;white-space:nowrap}
+.clients{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:22px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--org);color:#10223a;display:grid;place-items:center;font:600 18px/1 Outfit,sans-serif}
+.steps b{display:block;font:600 18px/1.3 Outfit,sans-serif;margin-top:8px}
+.steps p{color:#c4d4e6;margin-top:2px}
+</style>
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <div class="labhead">
+      <h2>Active Directory Home Lab</h2>
+      <p>A small Windows domain I built in VirtualBox in 2026 to practice the account work a Tier 1 help desk handles every day.</p>
+    </div>
+    <div class="labgrid">
+      <figure class="diag">
+        <figcaption>VirtualBox Host</figcaption>
+        <div class="node">
+          <svg viewBox="0 0 80 100" width="76" aria-hidden="true">
+            <ellipse cx="44" cy="95" rx="34" ry="4" fill="#000" opacity=".3"/>
+            <rect x="14" y="6" width="52" height="86" rx="6" fill="#dfe9f4"/>
+            <path d="M56 6h4a6 6 0 0 1 6 6v74a6 6 0 0 1-6 6h-4z" fill="#a9bfd6"/>
+            <path d="M14 12a6 6 0 0 1 6-6h2v86h-2a6 6 0 0 1-6-6z" fill="#fff"/>
+            <rect x="24" y="16" width="26" height="8" rx="2" fill="#3c5a7d"/>
+            <rect x="24" y="29" width="26" height="8" rx="2" fill="#3c5a7d"/>
+            <rect x="24" y="42" width="26" height="8" rx="2" fill="#3c5a7d"/>
+            <circle cx="29" cy="80" r="3" fill="#16c60c"/><circle cx="39" cy="80" r="3" fill="#4fb3e8"/>
+          </svg>
+          <b>Domain Controller</b>
+          <span>Windows Server 2022</span>
+          <span>Users, groups, OUs and GPOs live here</span>
+        </div>
+        <div class="link" aria-hidden="true">
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M50 0V12M25 12H75M25 12V40M75 12V40" fill="none" stroke="#8fd0f2" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg>
+          <em>Joined to the Domain</em>
+        </div>
+        <div class="clients">
+          <div class="node">
+            <svg viewBox="0 0 120 96" width="112" aria-hidden="true">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b6fd6"/><stop offset="1" stop-color="#4fb3e8"/></linearGradient></defs>
+              <ellipse cx="62" cy="91" rx="34" ry="4" fill="#000" opacity=".3"/>
+              <path d="M52 70h16l4 15H48z" fill="#a9bfd6"/><rect x="40" y="83" width="40" height="5" rx="2" fill="#dfe9f4"/>
+              <rect x="6" y="4" width="108" height="68" rx="6" fill="#dfe9f4"/><rect x="12" y="10" width="96" height="54" rx="2" fill="url(#g1)"/>
+              <circle cx="60" cy="28" r="8" fill="#fff" opacity=".9"/><rect x="42" y="42" width="36" height="7" rx="3" fill="#fff" opacity=".85"/>
+            </svg>
+            <b>Client</b><span>Windows 10</span>
+          </div>
+          <div class="node">
+            <svg viewBox="0 0 120 96" width="112" aria-hidden="true">
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b6fd6"/><stop offset="1" stop-color="#4fb3e8"/></linearGradient></defs>
+              <ellipse cx="62" cy="91" rx="34" ry="4" fill="#000" opacity=".3"/>
+              <path d="M52 70h16l4 15H48z" fill="#a9bfd6"/><rect x="40" y="83" width="40" height="5" rx="2" fill="#dfe9f4"/>
+              <rect x="6" y="4" width="108" height="68" rx="6" fill="#dfe9f4"/><rect x="12" y="10" width="96" height="54" rx="2" fill="url(#g2)"/>
+              <circle cx="60" cy="28" r="8" fill="#fff" opacity=".9"/><rect x="42" y="42" width="36" height="7" rx="3" fill="#fff" opacity=".85"/>
+            </svg>
+            <b>Client</b><span>Windows 11</span>
+          </div>
+        </div>
+      </figure>
+
+      <ol class="steps">
+        <li><div><b>Build the Virtual Machines</b><p>Set up a Windows Server 2022 VM and Windows 10 and Windows 11 client VMs in VirtualBox.</p></div></li>
+        <li><div><b>Stand Up the Domain</b><p>Promoted the server to a domain controller, creating the lab's Active Directory domain.</p></div></li>
+        <li><div><b>Join the Clients</b><p>Joined both client VMs to the domain so they sign in with domain accounts.</p></div></li>
+        <li><div><b>Organize the Directory</b><p>Created organizational units, users and groups.</p></div></li>
+        <li><div><b>Work the Tickets</b><p>Reset passwords and unlocked locked-out accounts, the same requests a help desk sees daily.</p></div></li>
+        <li><div><b>Apply Policy</b><p>Linked Group Policy Objects to control settings across the domain.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.axis{position:relative;height:22px;margin:34px 0 6px;font-size:13px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+@media(max-width:520px){.axis span:nth-child(even){display:none}}
+.job{display:grid;gap:10px clamp(20px,4vw,56px);padding:20px 0 26px}
+@media(min-width:1000px){.job{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
+.bar{grid-column:1/-1;position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/15.3846% 100%,var(--pale);margin-bottom:6px}
+.bar i{position:absolute;top:0;bottom:0;left:calc(var(--s)*1%);width:calc((var(--e) - var(--s))*1%);min-width:8px;border-radius:5px;background:#4fb3e8}
+.job h3{font-size:21px;line-height:1.2}
+.org{font-weight:500;margin-top:6px}
+.when{color:var(--soft);font-size:15px}
+.job ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.job ul li::marker{color:#4fb3e8}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="axis" aria-hidden="true"><span style="left:0">2014</span><span style="left:15.38%">2016</span><span style="left:30.77%">2018</span><span style="left:46.15%">2020</span><span style="left:61.54%">2022</span><span style="left:76.92%">2024</span><span style="left:92.31%">2026</span></div>
+
+    <article class="job" style="--s:44.9;--e:99.4">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div><h3>Coordinator / Interim Director</h3><p class="org">Nova Southeastern University, Lifelong Learning Institute</p><p class="when">Nov 2019 – Nov 2026, Fort Lauderdale, FL</p></div>
+      <ul>
+        <li>Scheduled and moderated 250+ Zoom classes per school year (2019–2021), keeping classes running after the move online.</li>
+        <li>Ran the Lifelong Learning Institute as interim director, scheduling 150+ in-house and 50+ external sessions for 75+ students.</li>
+        <li>Administered systems for enrollment, finance, vendor onboarding, compliance and reporting, keeping records audit-ready.</li>
+        <li>Redesigned workflows and coordinated cross-department projects that raised productivity 10%+ and on-time delivery about 15%.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--s:59.6;--e:93.6">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div><h3>Security and Sound Technician</h3><p class="org">Fort Lauderdale Improv</p><p class="when">Oct 2021 – Feb 2026, Fort Lauderdale, FL</p></div>
+      <ul>
+        <li>Fixed live audio and communication failures in real time, keeping busy evening and weekend shows on schedule.</li>
+        <li>Led venue security operations, de-escalating incidents calmly and enforcing safety compliance for guests and staff.</li>
+        <li>Documented every event with accurate incident reports and operational records for management.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--s:18.6;--e:38.5">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div><h3>Bank Teller</h3><p class="org">Sunshine Savings Bank</p><p class="when">Jun 2016 – Dec 2018, Tallahassee, FL</p></div>
+      <ul>
+        <li>Talked customers through online and mobile banking login and navigation issues so they could use the tools on their own.</li>
+        <li>Identified and resolved discrepancies and documented audits, helping prevent fraud.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--s:15.4;--e:38.5">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div><h3>Assistant Store Manager</h3><p class="org">Spencer's Gifts</p><p class="when">Jan 2016 – Dec 2018, Tallahassee, FL</p></div>
+      <ul>
+        <li>Set up and troubleshot POS terminals, card readers, receipt printers and barcode scanners to keep checkout running.</li>
+        <li>Diagnosed register and internet outages on site and escalated what couldn't be fixed locally to corporate IT.</li>
+      </ul>
+    </article>
+
+    <article class="job" style="--s:3.8;--e:5.2">
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <div><h3>Recruit, General Service Marine</h3><p class="org">United States Marine Corps</p><p class="when">2014, Parris Island, SC</p></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--pale)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px clamp(24px,4vw,56px);margin-top:36px}
+.skills h3{font-size:19px;margin-bottom:12px}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pills li{white-space:nowrap;padding:6px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+</style>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills and Tools</h2>
+    <div class="sgrid" id="sgrid">
+      <div><h3>Help Desk</h3><ul class="pills"><li>Tier 1 support</li><li>Troubleshooting</li><li>Password resets and MFA</li><li>Account access</li><li>Active Directory</li></ul></div>
+      <div><h3>Hardware</h3><ul class="pills"><li>PC builds and upgrades</li><li>CPU, RAM, GPU, SSD, PSU</li><li>BIOS/UEFI</li><li>OS and driver installs</li><li>POS hardware</li><li>AV hardware</li></ul></div>
+      <div><h3>Platforms and Networking</h3><ul class="pills"><li>Windows</li><li>macOS</li><li>iOS and Android</li><li>TCP/IP</li><li>DNS</li><li>DHCP</li><li>Malware removal</li></ul></div>
+      <div><h3>Applications</h3><ul class="pills"><li>Microsoft 365</li><li>Outlook, Teams, OneDrive</li><li>Zoom</li><li>Canvas LMS</li><li>VirtualBox</li><li>POS and inventory systems</li></ul></div>
+      <div><h3>Documentation</h3><ul class="pills"><li>SOPs</li><li>Knowledge base articles</li><li>Training guides</li><li>Incident reports</li><li>Data integrity</li><li>Audit readiness</li></ul></div>
+      <div><h3>Working Style</h3><ul class="pills"><li>Bilingual end-user support</li><li>Plain-language explanations</li><li>De-escalation</li><li>Self-directed remote work</li><li>Clear written communication</li><li>Remote and hybrid teams</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:radial-gradient(circle at 18% 80%,var(--skyhi),transparent 55%),var(--sky);color:var(--skyink)}
+.cgrid{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.contact p{font-size:17px;margin-top:14px;max-width:48ch}
+.cl{display:grid;gap:6px;padding:18px 0;border-top:2px solid light-dark(rgba(16,34,58,.35),rgba(234,244,252,.3))}
+.cl .lb{font-weight:600}
+.cl > a{font:500 clamp(18px,2.2vw,22px)/1.3 Outfit,sans-serif;overflow-wrap:anywhere}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.crow .btn{min-height:44px;padding:0 16px;font-size:15px}
+#copied{font-size:15px}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Get in Touch</h2>
+      <p>I'm open to IT Support and Help Desk roles, remote or on-site in South Florida. Send me an email or connect on LinkedIn.</p>
+    </div>
+    <div>
+      <div class="cl">
+        <span class="lb">Email</span>
+        <a href="mailto:martineznorland@gmail.com">martineznorland@gmail.com</a>
+        <div class="crow"><button class="btn sec" type="button" id="copy">Copy Address</button><span id="copied" role="status"></span></div>
+      </div>
+      <div class="cl">
+        <span class="lb">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/norland-martinez-41017329b/" target="_blank" rel="noopener">linkedin.com/in/norland-martinez-41017329b</a>
+      </div>
+      <div class="cl">
+        <span class="lb">Resume</span>
+        <div class="crow"><a class="btn dl" href="Norland_Martinez_Resume.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5 12 15.5 17 10.5M5 20h14"/></svg>Download Resume (PDF)</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px;color:var(--soft);font-size:15px">
+  <div class="wrap foot">Norland Martinez, IT Support Specialist, Fort Lauderdale, Florida. 2026.</div>
+</footer>
+
+<script>
+{
+  const out = document.getElementById('tout');
+  const inp = document.getElementById('tin');
+  const form = document.getElementById('tform');
+  const tb = document.getElementById('tbody');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P = 'PS C:\\Users\\norland&gt;';
+  const LI = 'https://www.linkedin.com/in/norland-martinez-41017329b/';
+  const MAIL = '<a href="mailto:martineznorland@gmail.com">martineznorland@gmail.com</a>';
+  const kv = rows => '<div class="kv">' + rows.map(([k, v]) => `<span class="k">${k}</span><span>${v}</span>`).join('') + '</div>';
+  const btn = c => `<button type="button" class="c" data-cmd="${c}">${c}</button>`;
+  const list = [
+    ['whoami', 'Who I am'],
+    ['skills', 'What I work with'],
+    ['experience', "Where I've worked"],
+    ['lab', 'My Active Directory home lab'],
+    ['certs', 'Certifications'],
+    ['contact', 'How to reach me'],
+    ['hola', 'Lo mismo, en español'],
+    ['Get-ADUser norland', 'Look me up in the directory'],
+    ['Unlock-ADAccount norland', 'A Tier 1 classic'],
+    ['clear', 'Clear the screen']
+  ];
+  const C = {
+    help: '<span class="h">Commands You Can Run</span>' + kv(list.map(([c, d]) => [btn(c), d])) + '<span class="dim">Tab completes a command. The up arrow brings back the last one.</span>',
+    whoami: 'portfolio\\norland\n\n<span class="h">Norland Martinez</span>\nIT Support Specialist, Tier 1 Help Desk\nCompTIA A+ certified. Security+ expected January 2027.\nBilingual in English and Spanish.\nFort Lauderdale, Florida.\n\n<span class="dim">Type help to see what else this shell can do.</span>',
+    skills: kv([
+      ['Help desk', 'Tier 1 support, password resets and MFA, account access, Active Directory'],
+      ['Hardware', 'PC builds and upgrades, BIOS/UEFI, OS and driver installs, POS and AV gear'],
+      ['Platforms', 'Windows, macOS, iOS, Android, TCP/IP, DNS, DHCP, malware removal'],
+      ['Apps', 'Microsoft 365, Zoom, Canvas LMS, VirtualBox']
+    ]) + '<a href="#skills">See the full list</a>',
+    experience: kv([
+      ['2019–2026', 'Coordinator / Interim Director, Nova Southeastern University'],
+      ['2021–2026', 'Security and Sound Technician, Fort Lauderdale Improv'],
+      ['2016–2018', 'Bank Teller, Sunshine Savings Bank'],
+      ['2016–2018', "Assistant Store Manager, Spencer's Gifts"],
+      ['2014', 'Recruit, U.S. Marine Corps']
+    ]) + '<a href="#experience">Read the details</a>',
+    lab: '<span class="h">Active Directory Home Lab</span>' + kv([
+      ['Host', 'VirtualBox'],
+      ['Server', 'Windows Server 2022, promoted to domain controller'],
+      ['Clients', 'Windows 10 and Windows 11, joined to the domain'],
+      ['Practiced', 'Users, groups and OUs, password resets, account unlocks, GPO links']
+    ]) + '<a href="#lab">See the walkthrough</a>',
+    certs: '<span class="ok">[ OK ]</span> CompTIA A+, earned 2026\n<span class="wip">[ .. ]</span> CompTIA Security+, in progress, expected January 2027',
+    contact: kv([
+      ['Email', MAIL],
+      ['LinkedIn', `<a href="${LI}" target="_blank" rel="noopener">linkedin.com/in/norland-martinez-41017329b</a>`]
+    ]),
+    hola: '<span class="h">¡Hola! Soy Norland Martinez.</span>\nEspecialista en soporte de TI con certificación CompTIA A+.\nAyudo a los usuarios en inglés y en español, y explico la tecnología con palabras sencillas.\nEscríbeme a ' + MAIL + '.',
+    ad: '\nDistinguishedName : CN=Norland Martinez,OU=IT Support,DC=portfolio,DC=local\nEnabled           : True\nGivenName         : Norland\nName              : Norland Martinez\nObjectClass       : user\nSamAccountName    : norland\nSurname           : Martinez\nUserPrincipalName : norland@portfolio.local\n',
+    unlock: '<span class="dim">No output means it worked, same as the real cmdlet.</span>\n<span class="ok">Account norland is unlocked and ready to work.</span>'
+  };
+  const A = {
+    'get-help': 'help', '?': 'help', 'cls': 'clear', 'exp': 'experience', 'jobs': 'experience', 'work': 'experience',
+    'email': 'contact', 'es': 'hola', 'spanish': 'hola', 'español': 'hola', 'espanol': 'hola', 'certifications': 'certs',
+    'get-aduser norland': 'ad', 'get-aduser -identity norland': 'ad',
+    'unlock-adaccount norland': 'unlock', 'unlock-adaccount -identity norland': 'unlock'
+  };
+  const names = list.map(l => l[0]);
+  const hist = [];
+  let hi = 0;
+
+  const add = (html, cls) => {
+    const d = document.createElement('div');
+    d.className = 'o' + (cls ? ' ' + cls : '');
+    d.innerHTML = html;
+    out.appendChild(d);
+  };
+
+  const run = raw => {
+    const line = raw.trim();
+    add(`<span class="p">${P}</span> <span class="cmd">${esc(line)}</span>`, 'echo');
+    if (line) hist.push(line);
+    hi = hist.length;
+    const k0 = line.toLowerCase().replace(/\s+/g, ' ');
+    const k = A[k0] || k0;
+    const first = line.split(/\s+/)[0];
+    if (!line) {
+      // empty line: prompt only
+    } else if (k === 'clear') {
+      out.innerHTML = '';
+    } else if (C[k] && k !== 'ad' && k !== 'unlock' || A[k0]) {
+      add(C[k]);
+    } else if (/^(get-aduser|unlock-adaccount)\b/.test(k)) {
+      const id = line.split(/\s+/).slice(1).filter(w => !w.startsWith('-')).join(' ');
+      add(`<span class="err">${esc(first)} : Cannot find an object with identity: '${esc(id || '(none)')}'.</span>\n<span class="dim">Try ${esc(first)} norland</span>`);
+    } else {
+      add(`<span class="err">${esc(first)}: The term '${esc(first)}' is not recognized as a name of a cmdlet, function, script file, or executable program.</span>\n<span class="dim">Type help to see what this shell can do.</span>`);
+    }
+    tb.scrollTop = tb.scrollHeight;
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    run(inp.value);
+    inp.value = '';
+  });
+
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' && hist.length) {
+      e.preventDefault();
+      hi = Math.max(0, hi - 1);
+      inp.value = hist[hi];
+    } else if (e.key === 'ArrowDown' && hist.length) {
+      e.preventDefault();
+      hi = Math.min(hist.length, hi + 1);
+      inp.value = hist[hi] || '';
+    } else if (e.key === 'Tab') {
+      const v = inp.value.trim().toLowerCase();
+      const m = v && names.find(n => n.toLowerCase().startsWith(v));
+      if (m) { e.preventDefault(); inp.value = m; }
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cmd]');
+    if (b) run(b.dataset.cmd);
+  });
+
+  tb.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    const sel = window.getSelection ? String(window.getSelection()) : '';
+    if (!sel) inp.focus({preventScroll: true});
+  });
+
+  add('<span class="dim">Type a command, or tap one below.</span>');
+  run('whoami');
+
+
+  // Keep at least four words on the last line of every paragraph and bullet.
+  const T = '.lede,.intro2,.help article p,.labhead p,.steps p,.node span,.job li,.org,.when,.facts dd,.contact p,.foot';
+  const lineInfo = el => {
+    const node = el.firstChild, s = node.data, re = /\S+/g, r = document.createRange(), tops = [];
+    let m;
+    while ((m = re.exec(s))) {
+      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+      const rc = r.getClientRects();
+      if (rc.length) tops.push(rc[rc.length - 1].top);
+    }
+    let lines = 0, last = 0, prev = -1e9;
+    for (const t of tops) { if (t > prev + 2) { lines++; last = 0; prev = t; } last++; }
+    return { lines, last, total: tops.length };
+  };
+  const overflows = el => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const cs = getComputedStyle(el), b = el.getBoundingClientRect();
+    return r.getBoundingClientRect().right > b.right - parseFloat(cs.paddingRight) + 1;
+  };
+  const fixOne = el => {
+    if (el.dataset.t === undefined) {
+      if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) return;
+      el.dataset.t = el.textContent;
+    }
+    const t = el.dataset.t;
+    el.textContent = t; el.style.textWrap = '';
+    const need = n => Math.min(4, n);
+    let m = lineInfo(el);
+    if (m.lines < 2 || m.last >= need(m.total)) return;
+    const parts = t.split(' ');
+    for (let k = Math.min(4, parts.length - 1); k >= 2; k--) {
+      el.textContent = parts.slice(0, parts.length - k).join(' ') + ' ' + parts.slice(-k).join(' ');
+      if (!overflows(el)) { m = lineInfo(el); if (m.last >= need(m.total) || m.lines < 2) return; }
+    }
+    el.textContent = t; el.style.textWrap = 'balance';
+  };
+  const fixAll = () => document.querySelectorAll(T).forEach(fixOne);
+  let fw = 0, raf = 0;
+  const ro = new ResizeObserver(() => {
+    if (document.body.clientWidth === fw) return;
+    fw = document.body.clientWidth;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(fixAll);
+  });
+  ro.observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixAll);
+
+  const cp = document.getElementById('copy');
+  const st = document.getElementById('copied');
+  const fail = () => { st.textContent = 'Copy is blocked here. Select the address above instead.'; };
+  cp.addEventListener('click', () => {
+    try {
+      navigator.clipboard.writeText('martineznorland@gmail.com').then(() => { st.textContent = 'Copied'; }, fail);
+    } catch (err) { fail(); }
+  });
+}
+</script>
+</body>
+</html>
